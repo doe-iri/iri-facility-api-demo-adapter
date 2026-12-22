@@ -21,7 +21,7 @@ _PUBLIC_KEY = _PRIVATE_KEY.public_key()
 ISSUER = "https://identity.dev.amsc.example.gov/am/oauth2"
 AUDIENCE = "https://iri.myfacility.example.gov"
 
-# A dedicated fixture, not ../amsc_project_mapping.yaml -- that file documents
+# A dedicated fixture, not ../amsc_project_mapping.json -- that file documents
 # real huck-sandbox AmSC project names for operators; coupling these tests to
 # its exact contents makes them fail every time that example file is edited.
 
@@ -69,10 +69,10 @@ class AmscAuthEndToEndTests(unittest.TestCase):
         amsc_auth._jwks_clients.clear()
         amsc_auth._mapping_cache = {}
         amsc_auth._mapping_mtime = 0.0
-        mapping = tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False)
+        mapping = tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False)
         # gtorok is the only user common.py's DEMO_USER recognizes -- anything
         # else 403s ("User not found") regardless of AmSC auth having passed.
-        mapping.write("project_mapping:\n  foo: gtorok\n")
+        mapping.write('{"project_mapping": {"foo": {"local_user": "gtorok"}}}')
         mapping.close()
         self._mapping_file = mapping.name
         self.addCleanup(os.unlink, self._mapping_file)

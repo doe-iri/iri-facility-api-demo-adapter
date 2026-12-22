@@ -48,6 +48,10 @@ All 7 classes read from one shared, read-only `STATE` object ([demo_adapter/stat
 
 If you write your own adapter and mix in `DemoAuthMixin` alongside an upstream ABC that extends `AuthenticatedAdapter` (account, compute, filesystem, storage, task all do; facility and status don't), **list the mixin first**: `class MyAdapter(DemoAuthMixin, facility_adapter.FacilityAdapter)`, not the other way around. Python resolves methods left-to-right through the MRO, and `AuthenticatedAdapter` declares those same two methods as abstract -- if it comes first, Python finds the abstract version before it finds your mixin's concrete one, and the class becomes impossible to instantiate.
 
+### AmSC project mapping
+
+[`amsc_project_mapping.json`](amsc_project_mapping.json) is an example `AMSC_PROJECT_MAPPING_FILE` for the optional AmSC Keycard auth path. It maps each AmSC `amsc_project_context` to the fake local user `gtorok`. Each entry is an object with a `local_user` and an optional `allowed_sub` list; see the [`AMSC_PROJECT_MAPPING_FILE` description](https://github.com/doe-iri/iri-facility-api-python#amsc-authentication) in the upstream README for the rules.
+
 ## Overriding one domain
 
 This is the actual point of the split. Say your facility has a real Slurm-backed `compute` implementation but is happy with demo data everywhere else:
