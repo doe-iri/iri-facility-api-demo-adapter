@@ -1,0 +1,7 @@
+{
+  "project_mapping": {
+    "justas-test": {"local_user": "gtorok"},
+    "virtual-organization": {"local_user": "gtorok"},
+    "amsc-admins-test-only": {"local_user": "gtorok"}
+  }
+}
